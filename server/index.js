@@ -7,8 +7,21 @@ import facilityIssuesRouter from './routes/facilityIssues.js'
 
 const app = express()
 
+// Allowed frontend origins
+const allowedOrigins = [
+  'https://parsu-fix.vercel.app',
+  'http://localhost:5173',
+]
+
+// CORS configuration
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true)
+    }
+
+    return callback(new Error('Origin not allowed by CORS'))
+  },
 }))
 
 app.use(express.json())
