@@ -1,0 +1,30 @@
+
+.site-footer {
+  width: 100%;
+  min-height: 58px;
+  padding: 18px 15px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  color: #42618b;
+  font-size: 12px;
+  text-align: center;
+}
+
+.site-footer p {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    min-height: 55px;
+    padding: 15px 10px;
+    font-size: 10px;
+  }
+}

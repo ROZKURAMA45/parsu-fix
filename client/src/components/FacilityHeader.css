@@ -1,0 +1,88 @@
+
+.facility-header {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #ffffff;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.facility-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.facility-brand-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #FACC15;
+  color: #1455ff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.facility-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.facility-brand-name {
+  color: #1455ff;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.facility-brand-subtitle {
+  color: #42618b;
+  font-size: 11px;
+}
+
+.facility-header-home {
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #FACC15;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.facility-header-home:hover {
+  background: #eab308;
+}
+
+@media (max-width: 480px) {
+  .facility-header {
+    padding: 10px 16px;
+  }
+
+  .facility-brand-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .facility-brand-name {
+    font-size: 21px;
+  }
+
+  .facility-header-home {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,219 @@
+
+.edit-issue-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(10, 20, 40, 0.72), rgba(10, 20, 40, 0.72)),
+    url('/images/parsufix-tools-bg.jfif') center / cover fixed;
+}
+
+.edit-issue-container {
+  width: min(100% - 32px, 1000px);
+  margin: 40px auto;
+  padding-bottom: 40px;
+}
+
+.edit-issue-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+.edit-issue-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.edit-issue-reference {
+  color: #1455ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+
+.edit-issue-heading h1 {
+  color: #172033;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.edit-issue-heading p:last-child {
+  color: #687386;
+  margin: 0;
+}
+
+.edit-issue-back {
+  color: #1455ff;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.edit-issue-back:hover {
+  text-decoration: underline;
+}
+
+.edit-issue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.edit-issue-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-issue-full {
+  grid-column: 1 / -1;
+}
+
+.edit-issue-field label {
+  color: #273449;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-issue-field input,
+.edit-issue-field select,
+.edit-issue-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d5dbe5;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #253047;
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.edit-issue-field input:focus,
+.edit-issue-field select:focus,
+.edit-issue-field textarea:focus {
+  border-color: #1455ff;
+  box-shadow: 0 0 0 3px rgba(20, 85, 255, 0.12);
+}
+
+.edit-issue-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.edit-issue-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.edit-issue-cancel {
+  color: #536078;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 12px 18px;
+}
+
+.edit-issue-cancel:hover {
+  color: #172033;
+}
+
+.edit-issue-actions button {
+  border: none;
+  border-radius: 8px;
+  background: #facc15;
+  color: #172033;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.edit-issue-actions button:hover:not(:disabled) {
+  background: #eab308;
+  transform: translateY(-1px);
+}
+
+.edit-issue-actions button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.edit-issue-error {
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.edit-issue-message {
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+  padding: 30px;
+}
+
+@media (max-width: 600px) {
+  .edit-issue-container {
+    width: min(100% - 20px, 1000px);
+    margin: 20px auto;
+  }
+
+  .edit-issue-card {
+    padding: 22px 18px;
+  }
+
+  .edit-issue-heading {
+    flex-direction: column;
+  }
+
+  .edit-issue-heading h1 {
+    font-size: 23px;
+  }
+
+  .edit-issue-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-issue-full {
+    grid-column: auto;
+  }
+
+  .edit-issue-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .edit-issue-actions button,
+  .edit-issue-cancel {
+    text-align: center;
+  }
+}
+
+
+.edit-issue-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}

@@ -1,0 +1,204 @@
+
+.add-issue-card {
+  max-width: 1050px;
+}
+
+.add-issue-form {
+  margin-top: 25px;
+}
+
+.add-form-section {
+  padding: 22px 0;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.add-form-section h2 {
+  margin: 0 0 20px;
+  color: #172b4d;
+  font-size: 17px;
+}
+
+.add-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.add-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.add-form-field > span {
+  color: #243957;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-form-field b {
+  color: #d33e3e;
+}
+
+.add-form-field input,
+.add-form-field select,
+.add-form-field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d7e0ec;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #243957;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.add-form-field input,
+.add-form-field select {
+  min-height: 44px;
+}
+
+.add-form-field textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.add-form-field input:focus,
+.add-form-field select:focus,
+.add-form-field textarea:focus {
+  outline: 2px solid #1455ff;
+  outline-offset: 2px;
+}
+
+.add-form-field small {
+  color: #8290a5;
+  font-size: 11px;
+  text-align: right;
+}
+
+.add-issue-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-issue-button,
+.submit-issue-button {
+  min-height: 42px;
+  padding: 11px 18px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cancel-issue-button {
+  border: 1px solid #d7e0ec;
+  background: #ffffff;
+  color: #475569;
+}
+
+.submit-issue-button {
+  border: none;
+  background: #1455ff;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.submit-issue-button:hover:not(:disabled) {
+  background: #1044d0;
+}
+
+.submit-issue-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-issue-error {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #f2c7c7;
+  border-radius: 7px;
+  background: #fff5f5;
+  color: #a83232;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.add-issue-success {
+  padding: 25px;
+  margin-top: 25px;
+  border: 1px solid #bce5c9;
+  border-radius: 8px;
+  background: #f0fbf3;
+  color: #176b37;
+}
+
+.add-issue-success h3 {
+  margin: 0 0 8px;
+}
+
+.add-issue-success p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.add-success-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.add-success-actions button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #1455ff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-success-actions .secondary-success-button {
+  border: 1px solid #bce5c9;
+  background: #ffffff;
+  color: #176b37;
+}
+
+.add-form-note {
+  margin-top: 16px;
+  color: #8290a5;
+  font-size: 11px;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .add-issue-card {
+    padding: 20px 16px;
+  }
+
+  .add-form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .add-issue-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .cancel-issue-button,
+  .submit-issue-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

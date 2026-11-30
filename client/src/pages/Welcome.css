@@ -1,0 +1,101 @@
+
+.welcome-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.welcome-hero {
+  flex: 1;
+  min-height: 500px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.40),
+      rgba(0, 0, 0, 0.40)
+    ),
+    url('/images/parsufix-tools-bg.jfif');
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.welcome-content {
+  width: min(90%, 760px);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.welcome-university {
+  margin: 0 0 8px;
+  color: #1455ff;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.welcome-title {
+  margin: 0 0 14px;
+  color: #102b4e;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.welcome-title span {
+  color: #FACC15;
+}
+
+.welcome-description {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  color: #142f4f;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.welcome-button {
+  min-width: 138px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #FACC15;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.welcome-button:hover {
+  background: #eab308;
+}
+
+@media (max-width: 600px) {
+  .welcome-hero {
+    min-height: 460px;
+  }
+
+  .welcome-content {
+    width: 94%;
+    padding: 30px 10px;
+  }
+
+  .welcome-university {
+    font-size: 14px;
+  }
+
+  .welcome-title {
+    font-size: 32px;
+  }
+
+  .welcome-description {
+    font-size: 13px;
+  }
+}
