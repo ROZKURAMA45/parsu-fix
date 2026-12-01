@@ -32,7 +32,7 @@ function Welcome() {
             className="welcome-button"
             onClick={() => navigate('/facility-issues')}
           >
-            Let's Get Fixe!
+            Let's Get It Fix!
           </button>
         </div>
       </main>
