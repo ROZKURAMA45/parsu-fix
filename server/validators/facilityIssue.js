@@ -28,15 +28,37 @@ export const ISSUE_STATUSES = [
 ]
 
 export function isValidId(value) {
-  const id = Number(value)
+  if (typeof value !== 'number' && typeof value !== 'string') {
+    return false
+  }
+
+  const normalizedValue = typeof value === 'string'
+    ? value.trim()
+    : value
+
+  if (normalizedValue === '') {
+    return false
+  }
+
+  const id = Number(normalizedValue)
 
   return (
-    value !== null &&
-    value !== undefined &&
-    String(value).trim() !== '' &&
     Number.isSafeInteger(id) &&
     id > 0
   )
+}
+
+function getTextField(value, fieldName, errors) {
+  if (value === null || value === undefined) {
+    return ''
+  }
+
+  if (typeof value !== 'string') {
+    errors.push(`${fieldName} must be a string.`)
+    return ''
+  }
+
+  return value.trim()
 }
 
 export function validateFacilityIssue(body, isCreate = false) {
@@ -57,16 +79,28 @@ export function validateFacilityIssue(body, isCreate = false) {
     ? Number(body.location_id)
     : null
 
-  const facility_name = String(body.facility_name ?? '').trim()
-  const facility_identifier = String(body.facility_identifier ?? '').trim()
-  const specific_area = String(body.specific_area ?? '').trim()
-  const issue_category = String(body.issue_category ?? '').trim()
-  const description = String(body.description ?? '').trim()
-  const priority = String(body.priority ?? '').trim()
+  const facility_name = getTextField(body.facility_name, 'Facility name', errors)
+  const facility_identifier = getTextField(
+    body.facility_identifier,
+    'Facility identifier',
+    errors
+  )
+  const specific_area = getTextField(
+    body.specific_area,
+    'Specific area',
+    errors
+  )
+  const issue_category = getTextField(
+    body.issue_category,
+    'Issue category',
+    errors
+  )
+  const description = getTextField(body.description, 'Description', errors)
+  const priority = getTextField(body.priority, 'Priority', errors)
 
   const status = isCreate
     ? 'Pending Review'
-    : String(body.status ?? '').trim()
+    : getTextField(body.status, 'Status', errors)
 
   if (!reported_by) {
     errors.push('Please select a valid reporter.')
@@ -94,7 +128,9 @@ export function validateFacilityIssue(body, isCreate = false) {
     errors.push('Please select a valid issue category.')
   }
 
-  if (description.length > 5000) {
+  if (!description) {
+    errors.push('Description is required.')
+  } else if (description.length > 5000) {
     errors.push('Description must not exceed 5000 characters.')
   }
 

@@ -76,7 +76,9 @@ function FacilityIssues() {
               <h1>Facility Issues</h1>
 
               <p className="facility-subtitle">
-                Manage and monitor reported campus facility issues.
+
+              Report campus facility problems and track their progress with ParSuFix. 
+              Your report helps make our campus a better place.
               </p>
             </div>
 
@@ -108,7 +110,7 @@ function FacilityIssues() {
                 value={status}
                 onChange={(event) => setStatus(event.target.value)}
               >
-                <option value="">All Statuses</option>
+                <option value="">All Status</option>
                 <option value="Pending Review">Pending Review</option>
                 <option value="Pending">Pending</option>
                 <option value="Assigned">Assigned</option>

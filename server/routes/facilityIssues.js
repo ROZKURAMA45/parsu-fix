@@ -328,6 +328,12 @@ router.put('/:id', async (req, res) => {
       ]
     )
 
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        error: 'Facility issue not found.',
+      })
+    }
+
     return res.json(result.rows[0])
   } catch (error) {
     console.error('PUT facility issue error:', error.message)

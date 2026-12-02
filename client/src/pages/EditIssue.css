@@ -81,6 +81,12 @@
   font-weight: 600;
 }
 
+.edit-issue-field .field-helper-text {
+  color: #8290a5;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .edit-issue-field input,
 .edit-issue-field select,
 .edit-issue-field textarea {

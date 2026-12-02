@@ -7,6 +7,13 @@ import facilityIssuesRouter from './routes/facilityIssues.js'
 
 const app = express()
 
+function logErrorSummary(context, error) {
+  console.error(context, {
+    name: error.name,
+    code: error.code,
+  })
+}
+
 // Allowed frontend origins
 const allowedOrigins = [
   'https://parsu-fix.vercel.app',
@@ -40,7 +47,7 @@ app.get('/api/health', async (req, res) => {
       serverTime: result.rows[0].server_time,
     })
   } catch (error) {
-    console.error('Database health check failed:', error)
+    logErrorSummary('Database health check failed:', error)
 
     res.status(500).json({
       status: 'error',
@@ -66,7 +73,7 @@ app.get('/api/users', async (req, res) => {
 
     res.status(200).json(result.rows)
   } catch (error) {
-    console.error('Load reporters error:', error)
+    logErrorSummary('Load reporters error:', error)
 
     res.status(500).json({
       error: 'Unable to load reporters.',
@@ -85,7 +92,7 @@ app.get('/api/locations', async (req, res) => {
 
     res.status(200).json(result.rows)
   } catch (error) {
-    console.error('Load locations error:', error)
+    logErrorSummary('Load locations error:', error)
 
     res.status(500).json({
       error: 'Unable to load campus locations.',
@@ -100,6 +107,26 @@ app.use('/api/facility-issues', facilityIssuesRouter)
 app.use('/api', (req, res) => {
   res.status(404).json({
     error: 'API endpoint not found.',
+  })
+})
+
+app.use((error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error)
+  }
+
+  const status = Number.isInteger(error.status) &&
+    error.status >= 400 &&
+    error.status < 500
+    ? error.status
+    : 500
+
+  if (status >= 500) {
+    logErrorSummary('Unhandled API error:', error)
+  }
+
+  return res.status(status).json({
+    error: status < 500 ? 'Invalid request.' : 'Internal server error.',
   })
 })
 

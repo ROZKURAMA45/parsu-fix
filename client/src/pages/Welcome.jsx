@@ -22,9 +22,10 @@ function Welcome() {
           </h2>
 
           <p className="welcome-description">
-            A campus facility issue reporting and maintenance
-            tracking system designed to help maintain a safe,
-            functional, and comfortable learning environment.
+            A smarter way to care for our campus. ParSuFix makes it easier to
+            report facility issues, track maintenance progress, and stay updated
+            on repairs. All while helping create a safer, cleaner, and more
+            comfortable learning environment for everyone.
           </p>
 
           <button

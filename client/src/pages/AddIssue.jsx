@@ -134,6 +134,11 @@ function AddIssue() {
       return
     }
 
+    if (!description) {
+      showValidationError('Please provide a description of the facility issue.')
+      return
+    }
+
     if (!form.priority) {
       showValidationError('Please select a priority.')
       return
@@ -353,6 +358,10 @@ function AddIssue() {
                       <label className="add-form-field">
                         <span>Facility Identifier</span>
 
+                        <small className="field-helper-text">
+                          Enter the assigned identification code of the facility or equipment, if available.
+                        </small>
+
                         <input
                           type="text"
                           name="facility_identifier"
@@ -365,6 +374,10 @@ function AddIssue() {
 
                       <label className="add-form-field">
                         <span>Specific Area</span>
+
+                        <small className="field-helper-text">
+                          Specify the exact area where the facility issue is located.
+                        </small>
 
                         <input
                           type="text"
@@ -415,16 +428,21 @@ function AddIssue() {
                     <h2>Issue Description</h2>
 
                     <label className="add-form-field">
-                      <span>Description (optional)</span>
+                      <span>Issue Description <b>*</b></span>
 
                       <textarea
                         name="description"
                         value={form.description}
                         onChange={handleChange}
-                        placeholder="Describe the facility issue in detail..."
+                        placeholder="Describe the facility problem in detail..."
                         maxLength={5000}
                         rows={5}
+                        required
                       />
+
+                      <small>
+                        Please provide enough details to help the maintenance team understand the issue.
+                      </small>
 
                       <small>
                         {form.description.length}/5000 characters

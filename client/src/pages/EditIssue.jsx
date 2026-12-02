@@ -151,6 +151,11 @@ function EditIssue() {
       return
     }
 
+    if (!description) {
+      showValidationError('Please provide a description of the facility issue.')
+      return
+    }
+
     // Character limit validation
     if (facilityName.length > 150) {
       showValidationError(
@@ -372,12 +377,17 @@ function EditIssue() {
                   Facility Identifier
                 </label>
 
+                <small className="field-helper-text">
+                  Enter the assigned identification code of the facility or equipment, if available.
+                </small>
+
                 <input
                   id="facility_identifier"
                   name="facility_identifier"
                   type="text"
                   value={formData.facility_identifier}
                   onChange={handleChange}
+                  placeholder="e.g. FAN-001"
                   maxLength={100}
                 />
               </div>
@@ -387,12 +397,17 @@ function EditIssue() {
                   Specific Area
                 </label>
 
+                <small className="field-helper-text">
+                  Specify the exact area where the facility issue is located.
+                </small>
+
                 <input
                   id="specific_area"
                   name="specific_area"
                   type="text"
                   value={formData.specific_area}
                   onChange={handleChange}
+                  placeholder="e.g. Near the instructor table"
                   maxLength={150}
                 />
               </div>
@@ -441,7 +456,7 @@ function EditIssue() {
 
               <div className="edit-issue-field edit-issue-full">
                 <label htmlFor="description">
-                  Description (optional)
+                  Issue Description *
                 </label>
 
                 <textarea
@@ -449,10 +464,15 @@ function EditIssue() {
                   name="description"
                   value={formData.description}
                   onChange={handleChange}
-                  placeholder="Describe the facility issue in detail..."
+                  placeholder="Describe the facility problem in detail..."
                   maxLength={5000}
                   rows={5}
+                  required
                 />
+
+                <small>
+                  Please provide enough details to help the maintenance team understand the issue.
+                </small>
 
                 <small>
                   {formData.description.length}/5000 characters

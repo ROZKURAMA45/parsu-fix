@@ -78,6 +78,13 @@
   text-align: right;
 }
 
+.add-form-field .field-helper-text {
+  color: #8290a5;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+
 .add-issue-actions {
   display: flex;
   justify-content: flex-end;
